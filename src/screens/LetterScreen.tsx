@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
+import * as Speech from 'expo-speech';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../App';
 import GradientBackground from '../components/GradientBackground';
@@ -21,11 +22,24 @@ export default function LetterScreen({ navigation }: Props) {
   const scrollRef = useRef<ScrollView>(null);
 
   useEffect(() => {
+    Speech.speak(config.voice.letterStart, { language: 'ur-PK' });
+    return () => Speech.stop();
+  }, []);
+
+  useEffect(() => {
     if (finished) scrollRef.current?.scrollToEnd({ animated: true });
   }, [finished]);
 
   const finishNow = () => {
-    if (!finished) setFinished(true);
+    if (!finished) {
+      Speech.stop();
+      setFinished(true);
+    }
+  };
+
+  const onTypingDone = () => {
+    setTypingDone(true);
+    Speech.speak(config.signature, { language: 'ur-PK' });
   };
 
   return (
@@ -54,7 +68,7 @@ export default function LetterScreen({ navigation }: Props) {
                 speed={34}
                 style={styles.letterText}
                 onProgress={() => scrollRef.current?.scrollToEnd({ animated: true })}
-                onDone={() => setTypingDone(true)}
+                onDone={onTypingDone}
               />
             )}
           </View>
@@ -122,6 +136,8 @@ const styles = StyleSheet.create({
     fontSize: 23,
     lineHeight: 33,
     color: theme.colors.deepRose,
+    writingDirection: 'rtl',
+    textAlign: 'right',
   },
   tapHint: {
     textAlign: 'center',
