@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -8,6 +8,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import * as Haptics from 'expo-haptics';
+import * as Speech from 'expo-speech';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../App';
 import GradientBackground from '../components/GradientBackground';
@@ -38,18 +39,30 @@ export default function PasskeyScreen({ navigation }: Props) {
   const [digits, setDigits] = useState('');
   const [error, setError] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [wrongTries, setWrongTries] = useState(0);
   const shakeX = useSharedValue(0);
 
   const shakeStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shakeX.value }] }));
+
+  useEffect(() => {
+    Speech.speak(config.voice.passkeyIntro, { language: 'ur-PK' });
+  }, []);
 
   const verify = (code: string) => {
     if (code === config.passkey) {
       setSuccess(true);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      Speech.speak(config.voice.unlocked, { language: 'ur-PK' });
       setTimeout(() => navigation.replace('Unlocked'), 450);
     } else {
       setError(true);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      const hint =
+        wrongTries === 0
+          ? config.voice.passkeyWrong1
+          : config.voice.passkeyWrong2;
+      Speech.speak(hint, { language: 'ur-PK' });
+      setWrongTries((t) => t + 1);
       shakeX.value = withSequence(
         withTiming(-14, { duration: 60 }),
         withTiming(14, { duration: 60 }),
@@ -65,10 +78,10 @@ export default function PasskeyScreen({ navigation }: Props) {
   };
 
   const addDigit = (d: string) => {
-    if (success || error || digits.length >= 4) return;
+    if (success || error || digits.length >= 8) return;
     const next = digits + d;
     setDigits(next);
-    if (next.length === 4) setTimeout(() => verify(next), 200);
+    if (next.length === 8) setTimeout(() => verify(next), 200);
   };
 
   const onDelete = () => {
@@ -86,16 +99,14 @@ export default function PasskeyScreen({ navigation }: Props) {
       <View style={styles.container}>
         <LockIcon />
         <Text style={styles.title}>{config.passkeyScreen.title}</Text>
+        <Text style={styles.guess}>{config.passkeyScreen.guessPrompt}</Text>
         <Text style={styles.hint}>{config.passkeyScreen.hint}</Text>
 
         <Animated.View style={[styles.dotsRow, shakeStyle]}>
-          {[0, 1, 2, 3].map((i) => (
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
             <View
               key={i}
-              style={[
-                styles.dot,
-                i < digits.length && { backgroundColor: dotColor },
-              ]}
+              style={[styles.dot, i < digits.length && { backgroundColor: dotColor }]}
             />
           ))}
         </Animated.View>
@@ -107,35 +118,16 @@ export default function PasskeyScreen({ navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    paddingTop: 30,
+  container: { flex: 1, alignItems: 'center', paddingTop: 30 },
+  title: { marginTop: 18, fontFamily: theme.fonts.title, fontSize: 34, color: theme.colors.deepRose },
+  guess: {
+    marginTop: 10, fontFamily: theme.fonts.letter, fontSize: 20,
+    color: theme.colors.deepRose, textAlign: 'center', paddingHorizontal: 20,
   },
-  title: {
-    marginTop: 18,
-    fontFamily: theme.fonts.title,
-    fontSize: 34,
-    color: theme.colors.deepRose,
-  },
-  hint: {
-    marginTop: 6,
-    fontFamily: theme.fonts.letter,
-    fontSize: 19,
-    color: theme.colors.softRose,
-  },
-  dotsRow: {
-    flexDirection: 'row',
-    marginTop: 30,
-    marginBottom: 34,
-  },
+  hint: { marginTop: 4, fontFamily: theme.fonts.letter, fontSize: 17, color: theme.colors.softRose },
+  dotsRow: { flexDirection: 'row', marginTop: 26, marginBottom: 30 },
   dot: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    borderWidth: 2,
-    borderColor: theme.colors.deepRose,
-    marginHorizontal: 12,
-    backgroundColor: 'transparent',
+    width: 16, height: 16, borderRadius: 8, borderWidth: 2,
+    borderColor: theme.colors.deepRose, marginHorizontal: 7, backgroundColor: 'transparent',
   },
 });
