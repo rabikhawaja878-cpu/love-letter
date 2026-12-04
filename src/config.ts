@@ -11,8 +11,8 @@ export const config = {
   passkey: '25062002',
 
   voice: {
-    welcome: 'Yeh sirf aap ke liye hai, meri pyari Kainat.',
-    loveQuestion: 'Kya aap mujh se pyaar karti hain?',
+    welcome: 'This is for you, my dear Kainat.',
+    loveQuestion: 'Do you love me?',
     noTeases: [
       'Hahaha! Ghalat jawab. Doosra button try karein.',
       'Hahaha! Aap ko mujh se pyaar karna parega. No chance to say no!',
@@ -28,26 +28,26 @@ export const config = {
     passkeyWrong2: 'Aray yaar, aap ki date of birth! Din pehle, phir month, phir saal.',
     unlocked: 'Unlocked! Chalein, aage chalte hain.',
     gallery: 'Yeh hain humari yaadein. Tap kar ke dekhein.',
-    letterStart: 'Meri jaan, yeh khat sirf aap ke liye hai.',
+    letterStart: 'میری جان، یہ خط صرف آپ کے لیے ہے۔',
     closing: 'Main hamesha aap se pyaar karoon ga. Hamesha ke liye, aap ka.',
   },
 
   welcome: {
-    title: 'یہ آپ کے لیے ہے، کائنات',
-    subtitle: 'ایک چھوٹا سا تحفہ، سارے دل کے ساتھ',
-    button: 'آگے',
+    title: 'This is for you, Kainat',
+    subtitle: 'a tiny app, with all my heart',
+    button: 'Next',
   },
 
   loveQuestion: {
-    title: 'کیا آپ مجھ سے پیار کرتی ہیں؟',
-    yes: 'ہاں',
-    no: 'نہیں',
+    title: 'Do you love me?',
+    yes: 'Yes',
+    no: 'No',
     teasingCaptions: [
-      'Hahaha! Ghalat jawab 😏',
+      'Hahaha! Wrong answer 😏',
       'No chance to say no! 😄',
-      'Button bhi sharma gaya 🙈',
-      'Sirf "ہاں" likha hai qismat mein 😌',
-      'Ek hi option hai meri jaan ❤',
+      'Even the button got shy 🙈',
+      'Only "Yes" is written in your destiny 😌',
+      'You have only one option, my love ❤',
     ],
   },
 
@@ -56,28 +56,28 @@ export const config = {
   },
 
   title: {
-    line: 'مجھ سے، آپ کے لیے۔',
-    subtitle: 'یہ ہے میرا پیار۔',
-    hint: 'Tap ya swipe up karein',
+    line: 'From me to you.',
+    subtitle: 'This is how much I love you.',
+    hint: 'Tap or swipe up to continue',
   },
 
   poem: {
     lines: [
-      'آپ کی مسکراہٹ میری صبح ہے، آپ کی سکون میری رات ہے،',
-      'آپ کے پیار سے گھر لگتا ہے، سب کچھ ٹھیک لگتا ہے۔',
+      'Your smile is my sunrise, your peace is my night,',
+      'With your love I am home, everything feels right.',
     ],
     highlightedWords: {
-      مسکراہٹ: '#FFD166',
-      سکون: '#A8E6CF',
-      پیار: '#FF8FA3',
-      گھر: '#BDB2FF',
+      smile: '#FFD166',
+      peace: '#A8E6CF',
+      love: '#FF8FA3',
+      home: '#BDB2FF',
     },
-    continueLabel: 'آگے →',
+    continueLabel: 'Continue →',
   },
 
   passkeyScreen: {
-    title: 'پاس کیڈ',
-    guessPrompt: 'پہلے guess کریں — یہ آپ کا unique number ہے',
+    title: 'Enter Passkey',
+    guessPrompt: 'First, guess the passkey — it is your unique number',
     hint: '8 digits',
   },
 
@@ -88,16 +88,16 @@ export const config = {
 
   gallery: {
     placeholderCaptions: [
-      'ہم',
-      'ہمیشہ',
-      'سدا',
-      'مسکراہٹ',
-      'لمحے',
-      'خواب',
-      'ہنسی',
-      'آپ اور میں',
+      'Us',
+      'Forever',
+      'Always',
+      'Smiles',
+      'Moments',
+      'Dreams',
+      'Laughter',
+      'You & Me',
     ],
-    letterButton: '💌 خط پڑھیں',
+    letterButton: '💌 Read our letter',
   },
 
   letter: {
@@ -114,9 +114,9 @@ export const config = {
   },
 
   closing: {
-    line1: 'میں ہمیشہ آپ سے پیار کروں گا',
-    line2: 'سدا کے لیے، آپ کا',
-    replayButton: '↺ دوبارہ',
+    line1: 'I will always love you',
+    line2: 'From, your forever',
+    replayButton: '↺ Replay',
   },
 
   signature: 'سدا آپ کا ❤',
