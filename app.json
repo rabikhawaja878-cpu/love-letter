@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Love Letter",
+    "slug": "love-letter",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFF6EC",
+    "android": {
+      "package": "com.kainat.loveletter",
+      "versionCode": 1,
+      "newArchEnabled": false
+    }
+  }
+}
