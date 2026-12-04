@@ -8,109 +8,117 @@ export interface PhotoItem {
 
 export const config = {
   girlfriendName: 'Kainat',
+  passkey: '25062002',
 
-  // The 4-digit passkey for screen 6. Change it to anything you like.
-  passkey: '1234',
+  voice: {
+    welcome: 'Yeh sirf aap ke liye hai, meri pyari Kainat.',
+    loveQuestion: 'Kya aap mujh se pyaar karti hain?',
+    noTeases: [
+      'Hahaha! Ghalat jawab. Doosra button try karein.',
+      'Hahaha! Aap ko mujh se pyaar karna parega. No chance to say no!',
+      'Hahaha! Dekha? Yeh button bhi sharma gaya!',
+      'Hahaha! Qismat mein sirf "Yes" likha hai!',
+      'Hahaha! Ek hi option hai, meri jaan!',
+    ],
+    yesResponse: 'Yay! Mujhe pata tha! I love you too Kainat!',
+    title: 'Mujh se, aap ke liye. Yeh hai mera pyaar.',
+    poem: 'Aap ki muskurahat meri subah hai, aap ki sukoon meri raat hai. Aap ke pyaar se ghar lagta hai, sab kuch theek lagta hai.',
+    passkeyIntro: 'Pehle passkey guess karein. Yeh aap ka unique number hai.',
+    passkeyWrong1: 'Ghalat! Hint: yeh aap ki date of birth hai. Try it!',
+    passkeyWrong2: 'Aray yaar, aap ki date of birth! Din pehle, phir month, phir saal.',
+    unlocked: 'Unlocked! Chalein, aage chalte hain.',
+    gallery: 'Yeh hain humari yaadein. Tap kar ke dekhein.',
+    letterStart: 'Meri jaan, yeh khat sirf aap ke liye hai.',
+    closing: 'Main hamesha aap se pyaar karoon ga. Hamesha ke liye, aap ka.',
+  },
 
   welcome: {
-    title: 'This is for you, Kainat',
-    button: 'Next',
+    title: 'یہ آپ کے لیے ہے، کائنات',
+    subtitle: 'ایک چھوٹا سا تحفہ، سارے دل کے ساتھ',
+    button: 'آگے',
   },
 
   loveQuestion: {
-    title: 'Do you love me?',
-    yes: 'Yes',
-    no: 'No',
-    // Shown under the title — cycles after every dodge of the "No" button.
+    title: 'کیا آپ مجھ سے پیار کرتی ہیں؟',
+    yes: 'ہاں',
+    no: 'نہیں',
     teasingCaptions: [
-      'Nice try 😏',
-      'The button is shy, just like you 🙈',
-      'Catch me if you can! 💨',
-      'Wrong answer… try the other one 😌',
-      'Okay, now you are just being stubborn 😄',
+      'Hahaha! Ghalat jawab 😏',
+      'No chance to say no! 😄',
+      'Button bhi sharma gaya 🙈',
+      'Sirf "ہاں" likha hai qismat mein 😌',
+      'Ek hi option hai meri jaan ❤',
     ],
   },
 
   roseIntro: {
-    // how long (ms) the filled rose screen holds before fading out
     holdMs: 1200,
   },
 
   title: {
-    line: 'From me to you.',
-    subtitle: 'This is how much I love you.',
-    hint: 'Tap or swipe up to continue',
+    line: 'مجھ سے، آپ کے لیے۔',
+    subtitle: 'یہ ہے میرا پیار۔',
+    hint: 'Tap ya swipe up karein',
   },
 
   poem: {
     lines: [
-      'Your smile is my sunrise, your peace is my night,',
-      'With your love I am home, everything feels right.',
+      'آپ کی مسکراہٹ میری صبح ہے، آپ کی سکون میری رات ہے،',
+      'آپ کے پیار سے گھر لگتا ہے، سب کچھ ٹھیک لگتا ہے۔',
     ],
-    // Words that get the marker-highlight animation, and their colors.
     highlightedWords: {
-      smile: '#FFD166',
-      peace: '#A8E6CF',
-      love: '#FF8FA3',
-      home: '#BDB2FF',
+      مسکراہٹ: '#FFD166',
+      سکون: '#A8E6CF',
+      پیار: '#FF8FA3',
+      گھر: '#BDB2FF',
     },
-    continueLabel: 'Continue →',
+    continueLabel: 'آگے →',
   },
 
   passkeyScreen: {
-    title: 'Enter Passkey',
-    hint: 'A little gate, just for us 🔒',
+    title: 'پاس کیڈ',
+    guessPrompt: 'پہلے guess کریں — یہ آپ کا unique number ہے',
+    hint: '8 digits',
   },
 
   unlocked: {
     text: '✓ Unlocked',
-    // how long (ms) the confirmation shows before moving on
     durationMs: 1500,
   },
 
   gallery: {
     placeholderCaptions: [
-      'Us',
-      'Forever',
-      'Always',
-      'Smiles',
-      'Moments',
-      'Dreams',
-      'Laughter',
-      'You & Me',
+      'ہم',
+      'ہمیشہ',
+      'سدا',
+      'مسکراہٹ',
+      'لمحے',
+      'خواب',
+      'ہنسی',
+      'آپ اور میں',
     ],
-    letterButton: '💌 Read our letter',
+    letterButton: '💌 خط پڑھیں',
   },
 
   letter: {
-    title: 'For You',
-    backButton: '← Back',
-    tapHint: 'Tap the letter to finish instantly',
-    text: `Dear Kainat,
+    title: 'آپ کے لیے',
+    backButton: '← واپس',
+    tapHint: 'Tap کریں — فوراً پورا خط',
+    text: `میری پیاری کائنات،
 
-From the day you walked into my life, every ordinary moment has felt like a small celebration. Your laugh is my favorite sound, your name is my favorite word, and your happiness is my life's quiet mission.
+جس دن سے آپ میری زندگی میں آئیں، ہر معمولی لمحہ ایک چھوٹا سا تہوار بن گیا۔ آپ کی ہنسی میری پسندیدہ آواز ہے، آپ کا نام میری پسندیدہ دعا ہے، اور آپ کی خوشی میری زندگی کا مقصد ہے۔
 
-Thank you for turning my worst days into stories we can laugh about, and my best days into memories I will keep forever. Loving you is the easiest thing I have ever done, and the thing I am most proud of.
+شکریہ کہ آپ نے میرے برے دنوں کو ایسی کہانیوں میں بدل دیا جن پر ہم ہنستے ہیں، اور اچھے دنوں کو ایسی یادوں میں جو میں ہمیشہ سنبھال کر رکھوں گا۔
 
-Whatever comes our way, I promise to choose you. Again and again, in every lifetime.`,
+جو بھی آئے، میں آپ کو چنوں گا۔ بار بار، ہر زندگی میں۔`,
   },
 
   closing: {
-    line1: 'I will always love you',
-    line2: 'From, your forever',
-    replayButton: '↺ Replay',
+    line1: 'میں ہمیشہ آپ سے پیار کروں گا',
+    line2: 'سدا کے لیے، آپ کا',
+    replayButton: '↺ دوبارہ',
   },
 
-  signature: 'Forever yours ❤',
-
-  // ── PHOTOS ──────────────────────────────────────────────────────────
-  // Empty by default: the gallery then shows 8 code-drawn polaroid
-  // placeholders. To add real photos, upload them to assets/photos/ and
-  // list them here like this:
-  //
-  // photos: [
-  //   { id: '1', source: require('../assets/photos/photo1.jpg'), caption: 'Our first photo' },
-  //   { id: '2', source: require('../assets/photos/photo2.jpg'), caption: 'That evening' },
-  // ],
+  signature: 'سدا آپ کا ❤',
   photos: [] as PhotoItem[],
 };
