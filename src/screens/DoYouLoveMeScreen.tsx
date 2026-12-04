@@ -7,6 +7,7 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
+import * as Speech from 'expo-speech';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../App';
 import GradientBackground from '../components/GradientBackground';
@@ -16,21 +17,14 @@ import { theme } from '../theme';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'DoYouLoveMe'>;
 
-interface Rect {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
+interface Rect { x: number; y: number; w: number; h: number }
 
 const EDGE_PAD = 24;
 
 function paddedOverlap(a: Rect, b: Rect, pad: number): boolean {
   return (
-    a.x - pad < b.x + b.w &&
-    a.x + a.w + pad > b.x &&
-    a.y - pad < b.y + b.h &&
-    a.y + a.h + pad > b.y
+    a.x - pad < b.x + b.w && a.x + a.w + pad > b.x &&
+    a.y - pad < b.y + b.h && a.y + a.h + pad > b.y
   );
 }
 
@@ -67,7 +61,6 @@ export default function DoYouLoveMeScreen({ navigation }: Props) {
     const prevX = noX.value;
     const prevY = noY.value;
     const minDist = W * 0.4;
-    // padding grows with the Yes button so the grown area is avoided too
     const yesPad = 32 + Math.min(dodges, 10) * 5;
 
     let best: { x: number; y: number } | null = null;
@@ -79,14 +72,8 @@ export default function DoYouLoveMeScreen({ navigation }: Props) {
       if (paddedOverlap(cand, yesRect.current, yesPad)) continue;
       if (paddedOverlap(cand, titleRect.current, 20)) continue;
       const d = Math.hypot(x - prevX, y - prevY);
-      if (d >= minDist) {
-        best = { x, y };
-        break;
-      }
-      if (d > bestDist) {
-        bestDist = d;
-        best = { x, y };
-      }
+      if (d >= minDist) { best = { x, y }; break; }
+      if (d > bestDist) { bestDist = d; best = { x, y }; }
     }
     if (best) {
       noX.value = withSpring(best.x, { damping: 11, stiffness: 170 });
@@ -94,6 +81,9 @@ export default function DoYouLoveMeScreen({ navigation }: Props) {
     }
     yesScale.value = withSpring(Math.min(1.5, 1 + (dodges + 1) * 0.06));
     setDodges((d) => d + 1);
+
+    const line = config.voice.noTeases[dodges % config.voice.noTeases.length];
+    Speech.speak(line, { language: 'ur-PK' });
   }, [noSize, dodges, bursting]);
 
   const yesAnimatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: yesScale.value }] }));
@@ -104,6 +94,7 @@ export default function DoYouLoveMeScreen({ navigation }: Props) {
   const onYes = () => {
     if (bursting) return;
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    Speech.speak(config.voice.yesResponse, { language: 'ur-PK' });
     setBursting(true);
   };
 
@@ -153,78 +144,29 @@ export default function DoYouLoveMeScreen({ navigation }: Props) {
           </Pressable>
         </Animated.View>
 
-        <HeartBurst
-          visible={bursting}
-          onDone={() => navigation.navigate('RoseIntro')}
-        />
+        <HeartBurst visible={bursting} onDone={() => navigation.navigate('RoseIntro')} />
       </View>
     </GradientBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  titleWrap: {
-    alignItems: 'center',
-    marginTop: 40,
-  },
-  title: {
-    fontFamily: theme.fonts.title,
-    fontSize: 40,
-    color: theme.colors.deepRose,
-    textAlign: 'center',
-  },
-  caption: {
-    marginTop: 14,
-    fontFamily: theme.fonts.letter,
-    fontSize: 20,
-    color: theme.colors.rose,
-    minHeight: 26,
-  },
-  yesWrap: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    top: '52%',
-    alignItems: 'center',
-  },
+  container: { flex: 1 },
+  titleWrap: { alignItems: 'center', marginTop: 40 },
+  title: { fontFamily: theme.fonts.title, fontSize: 40, color: theme.colors.deepRose, textAlign: 'center' },
+  caption: { marginTop: 14, fontFamily: theme.fonts.letter, fontSize: 20, color: theme.colors.rose, minHeight: 26 },
+  yesWrap: { position: 'absolute', left: 0, right: 0, top: '52%', alignItems: 'center' },
   yesButton: {
-    backgroundColor: theme.colors.deepRose,
-    paddingHorizontal: 68,
-    paddingVertical: 18,
-    borderRadius: theme.radius.button,
-    shadowColor: theme.colors.shadow,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
-    elevation: 8,
+    backgroundColor: theme.colors.deepRose, paddingHorizontal: 68, paddingVertical: 18,
+    borderRadius: theme.radius.button, shadowColor: theme.colors.shadow, shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.3, shadowRadius: 12, elevation: 8,
   },
-  yesText: {
-    fontFamily: theme.fonts.letterBold,
-    fontSize: 26,
-    color: '#FFFFFF',
-  },
-  noWrap: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-  },
+  yesText: { fontFamily: theme.fonts.letterBold, fontSize: 26, color: '#FFFFFF' },
+  noWrap: { position: 'absolute', top: 0, left: 0 },
   noButton: {
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 46,
-    paddingVertical: 14,
-    borderRadius: theme.radius.button,
-    shadowColor: theme.colors.shadow,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 5,
+    backgroundColor: '#FFFFFF', paddingHorizontal: 46, paddingVertical: 14,
+    borderRadius: theme.radius.button, shadowColor: theme.colors.shadow, shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2, shadowRadius: 8, elevation: 5,
   },
-  noText: {
-    fontFamily: theme.fonts.letterBold,
-    fontSize: 24,
-    color: theme.colors.rose,
-  },
+  noText: { fontFamily: theme.fonts.letterBold, fontSize: 24, color: theme.colors.rose },
 });
