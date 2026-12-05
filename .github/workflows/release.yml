@@ -31,12 +31,21 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
-      - name: Prebuild Android project
+      - name: Generate media index
+        run: node scripts/generate-media.js
+
+      - name: Generate default icon and splash (if missing)
+        run: node scripts/generate-icon.js
+
+      - name: Prebuild Android
         run: npx expo prebuild --platform android --clean
+        env:
+          CI: "1"
+          EXPO_NO_TELEMETRY: "1"
 
-      - name: Build APK
+      - name: Build release APK
         working-directory: android
         run: |
           chmod +x gradlew
