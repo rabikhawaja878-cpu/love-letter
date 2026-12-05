@@ -10,6 +10,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 
 import WelcomeScreen from './src/screens/WelcomeScreen';
+import BeautyScreen from './src/screens/BeautyScreen';
 import DoYouLoveMeScreen from './src/screens/DoYouLoveMeScreen';
 import RoseIntroScreen from './src/screens/RoseIntroScreen';
 import TitleScreen from './src/screens/TitleScreen';
@@ -22,6 +23,7 @@ import ClosingScreen from './src/screens/ClosingScreen';
 
 export type RootStackParamList = {
   Welcome: undefined;
+  Beauty: undefined;
   DoYouLoveMe: undefined;
   RoseIntro: undefined;
   Title: undefined;
@@ -69,6 +71,7 @@ export default function App() {
             }}
           >
             <Stack.Screen name="Welcome" component={WelcomeScreen} />
+            <Stack.Screen name="Beauty" component={BeautyScreen} />
             <Stack.Screen name="DoYouLoveMe" component={DoYouLoveMeScreen} />
             <Stack.Screen name="RoseIntro" component={RoseIntroScreen} />
             <Stack.Screen name="Title" component={TitleScreen} />
