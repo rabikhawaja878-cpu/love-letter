@@ -1,124 +1,33 @@
-import type { ImageSourcePropType } from 'react-native';
-
-export interface PhotoItem {
-  id: string;
-  source: ImageSourcePropType;
-  caption?: string;
-}
-
 export const config = {
   girlfriendName: 'Kainat',
   passkey: '25062002',
-
-  voice: {
-    welcome: 'This is for you, my dear Kainat.',
-    loveQuestion: 'Do you love me?',
-    noTeases: [
-      'Hahaha! Wrong answer. Try the other one.',
-      'Hahaha! You are forced to love me. No chance to say no!',
-      'Hahaha! See? Even the button got shy!',
-      'Hahaha! Only "Yes" is written in your destiny!',
-      'Hahaha! You have only one option, my love!',
-    ],
-    yesResponse: 'Yay! I knew it! I love you too, Kainat!',
-    title: 'From me, to you. This is my love.',
-    poem: 'Your smile is my morning, your peace is my night. With your love, I am home, everything feels right.',
-    passkeyIntro: 'First, guess the passkey. It is your unique number.',
-    passkeyWrong1: 'Wrong! Hint: it is your date of birth. Try it!',
-    passkeyWrong2: 'Come on, it is your date of birth! Day first, then month, then year.',
-    unlocked: 'Unlocked! Let us move on.',
-    gallery: 'These are our memories. Tap to view.',
-    letterStart: 'میری جان، یہ خط صرف آپ کے لیے ہے۔',
-    closing: 'I will always love you. Forever yours.',
-  },
-
-  welcome: {
-    title: 'This is for you, Kainat',
-    subtitle: 'a tiny app, with all my heart',
-    button: 'Next',
-  },
-
+  welcome: { title: 'This is for you, Kainat', subtitle: 'a tiny app, with all my heart', button: 'Next' },
+  beauty: { title: 'Who is the most beautiful?', hint: 'Tap one 👇', message: 'No, you are the most beautiful 💖', continueLabel: 'Continue →', autoAdvanceMs: 3500 },
   loveQuestion: {
-    title: 'Do you love me?',
-    yes: 'Yes',
-    no: 'No',
-    teasingCaptions: [
-      'Hahaha! Wrong answer 😏',
-      'No chance to say no! 😄',
-      'Even the button got shy 🙈',
-      'Only "Yes" is written in your destiny 😌',
-      'You have only one option, my love ❤',
-    ],
+    title: 'Do you love me?', yes: 'Yes', no: 'No', cartoonText: 'NO!',
+    teasingCaptions: ['Nice try 😏','The button is shy, just like you 🙈','Catch me if you can! 💨','Wrong answer… try the other one 😌','Okay, now you are just being stubborn 😄'],
   },
-
-  roseIntro: {
-    holdMs: 1200,
-  },
-
-  title: {
-    line: 'From me to you.',
-    subtitle: 'This is how much I love you.',
-    hint: 'Tap or swipe up to continue',
-  },
-
+  roseIntro: { holdMs: 1200 },
+  title: { line: 'From me to you.', subtitle: 'This is how much I love you.', hint: 'Tap or swipe up to continue' },
   poem: {
-    lines: [
-      'Your smile is my sunrise, your peace is my night,',
-      'With your love I am home, everything feels right.',
-    ],
-    highlightedWords: {
-      smile: '#FFD166',
-      peace: '#A8E6CF',
-      love: '#FF8FA3',
-      home: '#BDB2FF',
-    },
+    lines: ['Your smile is my sunrise, your peace is my night,','With your love I am home, everything feels right.'],
+    highlightedWords: { smile: '#FFD166', peace: '#A8E6CF', love: '#FF8FA3', home: '#BDB2FF' },
     continueLabel: 'Continue →',
   },
-
-  passkeyScreen: {
-    title: 'Enter Passkey',
-    guessPrompt: 'First, guess the passkey — it is your unique number',
-    hint: '8 digits',
-  },
-
-  unlocked: {
-    text: '✓ Unlocked',
-    durationMs: 1500,
-  },
-
-  gallery: {
-    placeholderCaptions: [
-      'Us',
-      'Forever',
-      'Always',
-      'Smiles',
-      'Moments',
-      'Dreams',
-      'Laughter',
-      'You & Me',
-    ],
-    letterButton: '💌 Read our letter',
-  },
-
+  passkeyScreen: { title: 'Enter Passkey', guessPrompt: 'First, guess the passkey — it is your unique number', hint: '8 digits' },
+  unlocked: { text: '✓ Unlocked', durationMs: 1500 },
+  gallery: { placeholderCaptions: ['Us','Forever','Always','Smiles','Moments','Dreams','Laughter','You & Me'], letterButton: '💌 Read our letter', showCaptions: true, maxPhotos: 40, shuffle: false, columns: 2, usePlaceholdersWhenEmpty: true },
   letter: {
-    title: 'آپ کے لیے',
-    backButton: '← واپس',
-    tapHint: 'Tap کریں — فوراً پورا خط',
-    text: `میری پیاری کائنات،
+    title: 'For You', backButton: '← Back', tapHint: 'Tap the letter to finish instantly',
+    text: `Dear Kainat,
 
-جس دن سے آپ میری زندگی میں آئیں، ہر معمولی لمحہ ایک چھوٹا سا تہوار بن گیا۔ آپ کی ہنسی میری پسندیدہ آواز ہے، آپ کا نام میری پسندیدہ دعا ہے، اور آپ کی خوشی میری زندگی کا مقصد ہے۔
+From the day you walked into my life, every ordinary moment has felt like a small celebration. Your laugh is my favorite sound, your name is my favorite word, and your happiness is my life's quiet mission.
 
-شکریہ کہ آپ نے میرے برے دنوں کو ایسی کہانیوں میں بدل دیا جن پر ہم ہنستے ہیں، اور اچھے دنوں کو ایسی یادوں میں جو میں ہمیشہ سنبھال کر رکھوں گا۔
+Thank you for turning my worst days into stories we can laugh about, and my best days into memories I will keep forever. Loving you is the easiest thing I have ever done, and the thing I am most proud of.
 
-جو بھی آئے، میں آپ کو چنوں گا۔ بار بار، ہر زندگی میں۔`,
+Whatever comes our way, I promise to choose you. Again and again, in every lifetime.`,
   },
-
-  closing: {
-    line1: 'I will always love you',
-    line2: 'From, your forever',
-    replayButton: '↺ Replay',
-  },
-
-  signature: 'سدا آپ کا ❤',
-  photos: [] as PhotoItem[],
+  closing: { line1: 'I will always love you', line2: 'From, your forever', replayButton: '↺ Replay' },
+  signature: 'Forever yours ❤',
+  voice: { passkeyWrong1: 'Wrong! Hint: it is your date of birth. Try it!', passkeyWrong2: 'Come on, it is your date of birth! Day first, then month, then year.' },
 };
