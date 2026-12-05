@@ -1,34 +1,20 @@
-# Love Letter 💌
+# Love Letter 💌 — for Kainat
 
-An interactive romantic digital love letter for Kainat.
-
-Built with React Native + Expo (SDK 51, TypeScript). Portrait only, Android APK built automatically by GitHub Actions on every `v*` tag.
+An interactive romantic digital love letter. React Native + Expo (SDK 51, TypeScript). Portrait, Android. GitHub Actions builds the APK on every `v*` tag.
 
 ## Screens
-1. **This is for you** — opening title
-2. **Do you love me?** — with a runaway "No" button
-3. **Rose shower** — falling SVG roses
-4. **Title card** — "From me to you."
-5. **Poem card** — with marker highlights
-6. **Passkey** — 4-digit keypad (default `1234`)
-7. **Unlocked** — short confirmation
-8. **Gallery** — polaroid photos (code-drawn placeholders until you add your own)
-9. **Love letter** — typewriter letter
-10. **Closing** — "I will always love you" + replay
+1. This is for you → 2. Who is the most beautiful? → 3. Do you love me? (runaway No) → 4. Rose shower → 5. From me to you → 6. Poem → 7. Passkey (25062002) → 8. Unlocked → 9. Gallery → 10. Love letter → 11. Closing
 
-## Editing all content
-Every word, the passkey, captions, poem, letter and photo list lives in **`src/config.ts`**. Open that file and edit — no other code changes needed.
+## Change media WITHOUT touching code
+Upload files on GitHub, then **Actions → Build APK → Run workflow** (or push a new tag). Install the new APK over the old one.
 
-## Adding real photos
-1. Upload photos to `assets/photos/` in the repo (e.g. `photo1.jpg`).
-2. In `src/config.ts`, replace the empty `photos: []` with:
-   ```ts
-   photos: [
-     { id: '1', source: require('../assets/photos/photo1.jpg'), caption: 'Our first photo' },
-   ],
-   ```
+- **assets/gallery/** — photos. Order with `01-`, `02-`… Caption: `01-Our first trip.jpg` → caption "Our first trip". Hide: start name with `_`.
+- **assets/beauty/** — exactly two pictures: `left.jpg` and `right.jpg` (png/webp also fine).
+- **assets/sounds/** — one sound: `no.mp3` (wav/m4a/ogg also fine), 1–2 seconds.
+- **assets/icon.png** (optional) — 1024×1024 app icon. If missing, a default rose icon is generated during build.
+- **assets/splash.png** (optional) — 1284×2778 splash image.
 
-## Building the APK
-Push a tag starting with `v` (e.g. `v1.0.0`) — via **Releases → Create a new release** — and GitHub Actions builds `LoveLetter-v1.0.0.apk` and attaches it to the release. You can also run the workflow manually from the **Actions** tab.
+The app is named **Kainat** on the phone.
 
-The APK is signed with the default debug-style Expo signing key generated during prebuild, so it installs on any normal phone (tap "Install anyway" if Play Protect asks).
+## Local run
+`npm install --legacy-peer-deps` then `npm start` (prestart auto-runs `node scripts/generate-media.js`).
