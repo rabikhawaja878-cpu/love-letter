@@ -1,15 +1,25 @@
 {
   "expo": {
-    "name": "Love Letter",
+    "name": "Kainat",
     "slug": "love-letter",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#FFF6EC",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFF6EC"
+    },
     "android": {
       "package": "com.kainat.loveletter",
       "versionCode": 1,
-      "newArchEnabled": false
-    }
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#FFF6EC"
+      }
+    },
+    "plugins": [["expo-av", { "microphonePermission": false }]]
   }
 }
